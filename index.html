@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrecioAlerta: compara precios y recibe alertas cuando bajan</title>
+  <meta name="description" content="PrecioAlerta compara el precio de un producto en varias tiendas, guarda su historial y te avisa en el móvil cuando baja. App para Android.">
+  <meta name="theme-color" content="#0c6b58">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <meta property="og:title" content="PrecioAlerta">
+  <meta property="og:description" content="Compara precios entre tiendas y recibe un aviso cuando bajan.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="./"><img src="img/logo.svg" alt="" width="34" height="34">PrecioAlerta</a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#premium">Premium</a>
+        <a href="#transparencia">Transparencia</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <div>
+          <span class="etiqueta">App para Android · España</span>
+          <h1>Compra cuando el precio <em>de verdad</em> baja</h1>
+          <p class="entradilla">PrecioAlerta compara un producto en varias tiendas, guarda su historial de precios y te avisa en el móvil cuando baja de lo que tú quieres pagar.</p>
+          <div class="acciones">
+            <span class="boton boton-principal" aria-disabled="true">Próximamente en Google Play</span>
+            <a class="boton boton-secundario" href="#como-funciona">Cómo funciona</a>
+          </div>
+          <p class="nota">Estamos en desarrollo. Las imágenes son de la versión de pruebas, con datos de demostración.</p>
+        </div>
+        <div class="movil"><img src="img/inicio.webp" width="540" height="1171" alt="Pantalla de inicio de PrecioAlerta con bajadas destacadas y categorías"></div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="contenedor">
+        <h2>Cómo funciona</h2>
+        <p class="subtitulo">Tú eliges qué vigilar y cuánto quieres pagar. Nosotros revisamos los precios aunque tengas la app cerrada.</p>
+        <ol class="pasos">
+          <li><strong>Busca un producto.</strong> Por nombre, marca, modelo o código EAN, en cualquier categoría: telefonía, hogar, deportes, juguetes…</li>
+          <li><strong>Compara y consulta su historial.</strong> Ves el precio en cada tienda con los gastos de envío y si ahora está más caro o más barato de lo habitual.</li>
+          <li><strong>Síguelo y recibe el aviso.</strong> Pon tu precio objetivo y te mandamos una notificación cuando baje.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenedor">
+        <h2>Pensada para ahorrar sin perder el tiempo</h2>
+        <p class="subtitulo">Lo importante, a la vista y sin trucos.</p>
+        <div class="rejilla">
+          <article class="tarjeta"><div class="icono" aria-hidden="true">🏷️</div><h3>Comparación real</h3><p>Precio final con envío, disponibilidad y la hora de la última comprobación de cada tienda.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true">📈</div><h3>Historial de precios</h3><p>Mínimo, máximo y precio medio, para saber si una «oferta» lo es de verdad.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true">🔔</div><h3>Alertas útiles</h3><p>Por debajo de tu objetivo, nuevo mínimo, bajada porcentual, vuelta de stock o mejor precio en otra tienda.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true">🎯</div><h3>El producto exacto</h3><p>Un móvil de 256 GB y uno de 512 GB son productos distintos: no los mezclamos al comparar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-capturas">
+      <div class="contenedor">
+        <h2 id="titulo-capturas">Así es la app</h2>
+        <p class="subtitulo">Capturas de la versión en desarrollo. Los productos, tiendas y precios que aparecen son de demostración.</p>
+        <div class="galeria">
+          <figure><img src="img/ficha.webp" width="540" height="1171" loading="lazy" alt="Ficha de producto con el mejor precio y el historial"><figcaption>Ficha de producto</figcaption></figure>
+          <figure><img src="img/comparar.webp" width="540" height="1171" loading="lazy" alt="Comparación del precio en varias tiendas"><figcaption>Comparar tiendas</figcaption></figure>
+          <figure><img src="img/historico.webp" width="540" height="1171" loading="lazy" alt="Gráfica del historial de precios con estadísticas"><figcaption>Historial de precios</figcaption></figure>
+          <figure><img src="img/seguidos.webp" width="540" height="1171" loading="lazy" alt="Lista de productos seguidos con su precio objetivo"><figcaption>Mis productos</figcaption></figure>
+          <figure><img src="img/oscuro.webp" width="540" height="1171" loading="lazy" alt="Ficha de producto en modo oscuro"><figcaption>Modo oscuro</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="premium">
+      <div class="contenedor">
+        <h2>Gratis para empezar</h2>
+        <p class="subtitulo">El plan gratuito cubre lo esencial. Premium es para quien vigila muchos productos. Precios previstos para el lanzamiento, IVA incluido.</p>
+        <div class="planes">
+          <article class="plan">
+            <h3>Gratis</h3>
+            <div class="precio">0 €</div>
+            <ul>
+              <li>Hasta 5 productos seguidos</li>
+              <li>Comparación de precios</li>
+              <li>Historial de 30 días</li>
+              <li>Alertas de bajada y de precio objetivo</li>
+            </ul>
+          </article>
+          <article class="plan destacado">
+            <h3>Premium</h3>
+            <div class="precio">19,99 € <small>/ año</small></div>
+            <p class="nota">o 2,49 € al mes, sin permanencia</p>
+            <ul>
+              <li>Productos ilimitados</li>
+              <li>Historial de 12 meses</li>
+              <li>Alertas de vuelta de stock y avanzadas</li>
+              <li>Comprobación prioritaria</li>
+              <li>Estadísticas de ahorro</li>
+              <li>Sin publicidad</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="transparencia">
+      <div class="contenedor">
+        <h2>Transparencia</h2>
+        <div class="aviso">
+          <p><strong>De dónde salen los precios.</strong> Solo usamos fuentes autorizadas: las APIs y los catálogos que las tiendas y las redes de afiliación ofrecen a sus socios. Cada precio indica su tienda y la hora de la última comprobación. Confirma siempre el precio final en la tienda antes de comprar.</p>
+          <p><strong>Cómo nos financiamos.</strong> Con la suscripción Premium y con enlaces de afiliado: si compras a través de algunos enlaces, la tienda nos paga una pequeña comisión, sin que tú pagues más. Esos enlaces se identifican en la app. <a href="afiliacion.html">Más información</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas">
+      <div class="contenedor">
+        <h2>Preguntas frecuentes</h2>
+        <details><summary>¿Cuándo estará disponible?</summary><p>Estamos terminando el desarrollo e incorporando las primeras tiendas. Se publicará en Google Play para Android.</p></details>
+        <details><summary>¿Necesito tener la app abierta para recibir avisos?</summary><p>No. Los precios se revisan en nuestros servidores y te llega una notificación aunque la app esté cerrada.</p></details>
+        <details><summary>¿Qué tiendas incluye?</summary><p>Empezamos con pocas tiendas, integradas de forma oficial, e iremos ampliando. La lista aparecerá aquí cuando cada integración esté activa.</p></details>
+        <details><summary>¿Qué datos personales usáis?</summary><p>Los mínimos para que la app funcione: tu correo para la cuenta, los productos que sigues y el identificador para enviarte notificaciones. No vendemos datos. Puedes exportarlos o borrar tu cuenta cuando quieras. Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span>© 2026 PrecioAlerta</span>
+      <nav aria-label="Información legal">
+        <a href="privacidad.html">Privacidad</a>
+        <a href="afiliacion.html">Afiliación</a>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
