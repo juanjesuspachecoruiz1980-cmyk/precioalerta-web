@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ir a Amazon · PrecioAlerta</title>
+  <meta name="theme-color" content="#0c6b58">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="./"><img src="img/logo.svg" alt="" width="34" height="34">PrecioAlerta</a>
+    </div>
+  </header>
+  <main class="legal">
+    <div class="contenedor">
+      <h1>Redirigiendo a Amazon…</h1>
+      <p>Si no se abre automáticamente, <a id="enlace" href="https://www.amazon.es/?tag=pachecaso-21">pulsa aquí para ir a Amazon</a>.</p>
+      <p><small>Enlace de afiliado: si compras desde aquí, PrecioAlerta recibe una pequeña comisión sin coste extra para ti.</small></p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var TAG = "pachecaso-21";
+      var p = new URLSearchParams(window.location.search);
+      var asin = (p.get("asin") || "").replace(/[^A-Za-z0-9]/g, "");
+      var q = (p.get("q") || "").trim();
+      var url;
+      if (asin) {
+        url = "https://www.amazon.es/dp/" + encodeURIComponent(asin) + "?tag=" + TAG;
+      } else if (q) {
+        url = "https://www.amazon.es/s?k=" + encodeURIComponent(q) + "&tag=" + TAG;
+      } else {
+        url = "https://www.amazon.es/?tag=" + TAG;
+      }
+      var enlace = document.getElementById("enlace");
+      if (enlace) enlace.href = url;
+      window.location.replace(url);
+    })();
+  </script>
+</body>
+</html>
