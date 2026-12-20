@@ -26,11 +26,24 @@
     (function () {
       var TAG = "pachecaso-21";
       var p = new URLSearchParams(window.location.search);
-      var asin = (p.get("asin") || "").replace(/[^A-Za-z0-9]/g, "");
+      var asin = (p.get("asin") || "").trim();
+      var urlParam = (p.get("url") || "").trim();
       var q = (p.get("q") || "").trim();
+
+      function asinDe(texto) {
+        if (!texto) return "";
+        var m = texto.match(/\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Z0-9]{10})(?:[/?]|$)/i);
+        if (m) return m[1].toUpperCase();
+        var p2 = texto.match(/[?&]asin=([A-Z0-9]{10})/i);
+        if (p2) return p2[1].toUpperCase();
+        if (/^[A-Z0-9]{10}$/i.test(texto)) return texto.toUpperCase();
+        return "";
+      }
+
+      var a = asinDe(asin) || asinDe(urlParam);
       var url;
-      if (asin) {
-        url = "https://www.amazon.es/dp/" + encodeURIComponent(asin) + "?tag=" + TAG;
+      if (a) {
+        url = "https://www.amazon.es/dp/" + encodeURIComponent(a) + "?tag=" + TAG;
       } else if (q) {
         url = "https://www.amazon.es/s?k=" + encodeURIComponent(q) + "&tag=" + TAG;
       } else {

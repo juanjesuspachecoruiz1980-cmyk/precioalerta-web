@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Compartir un producto de Amazon · PrecioAlerta</title>
+  <meta name="theme-color" content="#0c6b58">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="./"><img src="img/logo.svg" alt="" width="34" height="34">PrecioAlerta</a>
+      <nav class="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="afiliacion.html">Afiliación</a></nav>
+    </div>
+  </header>
+  <main class="legal">
+    <div class="contenedor">
+      <h1>Compartir un producto de Amazon</h1>
+      <p>Pega el enlace de un producto de Amazon y te damos un enlace de PrecioAlerta: pasa por nuestra web y lleva nuestro enlace de afiliado.</p>
+      <p>
+        <label for="url"><strong>Enlace del producto de Amazon</strong></label><br>
+        <input id="url" type="url" inputmode="url" placeholder="https://www.amazon.es/dp/B0XXXXXXXX" style="width:100%;padding:12px;font-size:16px;box-sizing:border-box">
+      </p>
+      <p><button id="crear" type="button" style="padding:12px 20px;font-size:16px">Crear enlace</button></p>
+      <div id="resultado" hidden>
+        <p><strong>Tu enlace para compartir:</strong></p>
+        <p><input id="salida" type="text" readonly style="width:100%;padding:12px;font-size:16px;box-sizing:border-box"></p>
+        <p><button id="copiar" type="button" style="padding:12px 20px;font-size:16px">Copiar</button>
+           <button id="compartir" type="button" style="padding:12px 20px;font-size:16px">Compartir</button></p>
+      </div>
+      <p id="error" role="alert" hidden style="color:#b00020"></p>
+      <p><small>Así el enlace pasa por nuestra web (declarada en Amazon) y lleva nuestro código de afiliado.</small></p>
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <span>© 2026 PrecioAlerta</span>
+      <nav aria-label="Información legal">
+        <a href="privacidad.html">Privacidad</a>
+        <a href="afiliacion.html">Afiliación</a>
+        <a href="aviso-legal.html">Aviso legal</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var BASE = "https://juanjesuspachecoruiz1980-cmyk.github.io/precioalerta-web/ir-amazon.html?asin=";
+      var input = document.getElementById("url");
+      var salida = document.getElementById("salida");
+      var resultado = document.getElementById("resultado");
+      var error = document.getElementById("error");
+
+      function asinDe(texto) {
+        if (!texto) return "";
+        var m = texto.match(/\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Z0-9]{10})(?:[/?]|$)/i);
+        if (m) return m[1].toUpperCase();
+        var p = texto.match(/[?&]asin=([A-Z0-9]{10})/i);
+        if (p) return p[1].toUpperCase();
+        if (/^[A-Z0-9]{10}$/i.test(texto.trim())) return texto.trim().toUpperCase();
+        return "";
+      }
+
+      document.getElementById("crear").addEventListener("click", function () {
+        var texto = (input.value || "").trim();
+        var asin = asinDe(texto);
+        error.hidden = true;
+        if (!asin) {
+          resultado.hidden = true;
+          error.textContent = "No he encontrado el ASIN en ese enlace. Pega el enlace largo del producto (el que contiene /dp/…).";
+          error.hidden = false;
+          return;
+        }
+        salida.value = BASE + asin;
+        resultado.hidden = false;
+        salida.focus(); salida.select();
+      });
+
+      document.getElementById("copiar").addEventListener("click", function () {
+        salida.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(salida.value);
+        var b = document.getElementById("copiar");
+        b.textContent = "¡Copiado!";
+        setTimeout(function () { b.textContent = "Copiar"; }, 1500);
+      });
+
+      document.getElementById("compartir").addEventListener("click", function () {
+        if (navigator.share) {
+          navigator.share({ title: "Oferta en Amazon", url: salida.value }).catch(function () {});
+        } else {
+          document.getElementById("copiar").click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
